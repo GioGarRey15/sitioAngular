@@ -1,0 +1,100 @@
+<!-- ========================================
+   PÁGINA DE BÚSQUEDA - Diseño Premium
+   ======================================== -->
+
+<div class="search-page animate-fade-in">
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1 class="page-title">
+      <span class="page-title-icon">🔍</span>
+      Búsqueda en el sitio
+    </h1>
+    <p class="page-subtitle">Encuentra contenido rápidamente con nuestro buscador avanzado</p>
+  </header>
+
+  <!-- Búsqueda simple -->
+  <div class="search-card animate-fade-in-up">
+    <h2 class="search-card-title">
+      <span class="search-card-icon">⚡</span>
+      Búsqueda rápida
+    </h2>
+    <div class="input-group-premium">
+      <input class="form-control" placeholder="Escribe palabras clave: menú, breadcrumbs, mapa..." [(ngModel)]="query"
+        (keyup.enter)="doSearch()" />
+      <button class="btn btn-primary" (click)="doSearch()">
+        🔍 Buscar
+      </button>
+      <button class="btn btn-outline-secondary" (click)="clear()">
+        ✖ Limpiar
+      </button>
+    </div>
+    <div class="search-tip">
+      <span class="search-tip-icon">💡</span>
+      <span>Tip: Escribe una palabra y presiona Enter para buscar rápidamente.</span>
+    </div>
+  </div>
+
+  <!-- Búsqueda avanzada -->
+  <div class="search-card animate-fade-in-up delay-100">
+    <h2 class="search-card-title">
+      <span class="search-card-icon">🎯</span>
+      Filtros avanzados
+    </h2>
+
+    <div class="filter-grid">
+      <div class="filter-item">
+        <label class="form-label">Tipo de contenido</label>
+        <select class="form-select" [(ngModel)]="filters.type" (change)="doSearch()">
+          <option value="todos">📁 Todos</option>
+          <option value="pagina">📄 Página</option>
+          <option value="seccion">📑 Sección</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label class="form-label">Sección/tema</label>
+        <select class="form-select" [(ngModel)]="filters.section" (change)="doSearch()">
+          <option value="todas">🌐 Todas las secciones</option>
+          <option *ngFor="let s of sections" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="search-tip">
+      <span class="search-tip-icon">🎛️</span>
+      <span>Los filtros acotan resultados sin necesidad de escribir más palabras.</span>
+    </div>
+  </div>
+
+  <!-- Resultados -->
+  <div class="search-card animate-fade-in-up delay-200">
+    <div class="results-header">
+      <h2 class="search-card-title">
+        <span class="search-card-icon">📋</span>
+        Resultados
+      </h2>
+    </div>
+
+    <ng-container *ngIf="results$ | async as results">
+      <!-- Sin resultados -->
+      <div *ngIf="results.length === 0" class="empty-state">
+        <div class="empty-state-icon">🔎</div>
+        <h3 class="empty-state-title">No se encontraron resultados</h3>
+        <p class="empty-state-text">Intenta con otros términos de búsqueda o ajusta los filtros.</p>
+      </div>
+
+      <!-- Lista de resultados -->
+      <div *ngIf="results.length > 0" class="results-list">
+        <a *ngFor="let item of results" class="result-item" [routerLink]="item.path">
+          <div class="result-content">
+            <div class="result-title">{{ item.title }}</div>
+            <div class="result-description">{{ item.description }}</div>
+          </div>
+          <span class="result-badge">{{ item.section }}</span>
+        </a>
+      </div>
+    </ng-container>
+  </div>
+
+</div>

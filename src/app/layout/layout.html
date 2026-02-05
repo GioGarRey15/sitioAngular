@@ -1,0 +1,80 @@
+<!-- Encabezado superior con efecto glassmorphism -->
+<header class="topbar">
+  <div class="topbar-container">
+    <!-- Logo/Marca -->
+    <a routerLink="/" class="brand">
+      <span class="brand-icon">🏗️</span>
+      <span class="brand-text">Sitio<span class="brand-highlight">Estructura</span></span>
+    </a>
+
+    <!-- Botón hamburguesa para móvil -->
+    <button class="menu-toggle" (click)="menuOpen = !menuOpen" [class.active]="menuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Menú de navegación -->
+    <nav class="menu" [class.open]="menuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        (click)="menuOpen = false">
+        <span class="nav-icon">🏠</span>
+        <span>Inicio</span>
+      </a>
+      <a routerLink="/elementos" routerLinkActive="active" (click)="menuOpen = false">
+        <span class="nav-icon">📦</span>
+        <span>Elementos</span>
+      </a>
+      <a routerLink="/menu" routerLinkActive="active" (click)="menuOpen = false">
+        <span class="nav-icon">📋</span>
+        <span>Menú</span>
+      </a>
+      <a routerLink="/breadcrumbs" routerLinkActive="active" (click)="menuOpen = false">
+        <span class="nav-icon">🧭</span>
+        <span>Breadcrumbs</span>
+      </a>
+      <a routerLink="/mapa-sitio" routerLinkActive="active" (click)="menuOpen = false">
+        <span class="nav-icon">🗺️</span>
+        <span>Mapa</span>
+      </a>
+      <a routerLink="/busqueda" routerLinkActive="active" (click)="menuOpen = false">
+        <span class="nav-icon">🔍</span>
+        <span>Búsqueda</span>
+      </a>
+    </nav>
+
+    <!-- Barra de búsqueda rápida -->
+    <form class="search-box" (submit)="$event.preventDefault(); goSearch()">
+      <input class="search-input" placeholder="Buscar..." [(ngModel)]="quickQuery" name="quickQuery" />
+      <button class="search-btn" type="submit">
+        <span>🔍</span>
+      </button>
+    </form>
+  </div>
+</header>
+
+<!-- Contenido principal con animación -->
+<main class="content animate-fade-in">
+  <div class="content-container">
+    <app-breadcrumb></app-breadcrumb>
+    <router-outlet></router-outlet>
+  </div>
+</main>
+
+<!-- Pie de página premium -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <span class="footer-logo">🏗️</span>
+      <span>SitioEstructura</span>
+    </div>
+    <div class="footer-links">
+      <a routerLink="/">Inicio</a>
+      <a routerLink="/mapa-sitio">Mapa del Sitio</a>
+      <a routerLink="/busqueda">Buscar</a>
+    </div>
+    <div class="footer-copy">
+      <small>© 2026 Desarrollo Web Profesional</small>
+    </div>
+  </div>
+</footer>

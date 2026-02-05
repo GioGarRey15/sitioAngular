@@ -1,0 +1,207 @@
+/* ==========================================================================
+   PÁGINA MAPA DEL SITIO - Estilos Premium
+   ========================================================================== */
+
+.page-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-10);
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-3);
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--color-dark);
+    margin: 0 0 var(--spacing-2);
+}
+
+.page-title-icon {
+    font-size: 2rem;
+}
+
+.page-subtitle {
+    color: var(--color-gray-600);
+    font-size: var(--font-size-lg);
+    margin: 0;
+}
+
+/* Sitemap Container */
+.sitemap-container {
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-8);
+    animation-fill-mode: both;
+}
+
+.sitemap-section {
+    margin-bottom: var(--spacing-6);
+}
+
+.sitemap-section:last-child {
+    margin-bottom: 0;
+}
+
+.sitemap-section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-dark);
+    margin: 0 0 var(--spacing-4);
+    padding-bottom: var(--spacing-3);
+    border-bottom: 2px solid var(--color-gray-200);
+}
+
+.sitemap-icon {
+    font-size: 1.25rem;
+}
+
+/* Sitemap List */
+.sitemap-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sitemap-item {
+    margin-bottom: var(--spacing-2);
+}
+
+.sitemap-link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    gap: var(--spacing-1) var(--spacing-3);
+    padding: var(--spacing-4);
+    background: var(--color-gray-100);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--transition-base);
+}
+
+.sitemap-link:hover {
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.1) 0%, rgba(78, 205, 196, 0.05) 100%);
+    transform: translateX(8px);
+}
+
+.sitemap-link.active {
+    background: var(--gradient-primary);
+    color: var(--color-white);
+}
+
+.link-icon {
+    grid-row: span 2;
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+.link-text {
+    font-weight: 600;
+    font-size: var(--font-size-base);
+}
+
+.link-desc {
+    grid-column: 2;
+    font-size: var(--font-size-sm);
+    opacity: 0.7;
+}
+
+/* Visual Sitemap */
+.visual-sitemap {
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    animation-fill-mode: both;
+}
+
+.visual-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-dark);
+    margin: 0 0 var(--spacing-6);
+}
+
+.sitemap-tree {
+    display: flex;
+    justify-content: center;
+}
+
+.tree-root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tree-node {
+    padding: var(--spacing-3) var(--spacing-4);
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.1) 0%, rgba(78, 205, 196, 0.1) 100%);
+    border: 2px solid rgba(108, 99, 255, 0.2);
+    border-radius: var(--radius-lg);
+    font-weight: 500;
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-base);
+}
+
+.tree-node:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.tree-node.root {
+    background: var(--gradient-primary);
+    color: var(--color-white);
+    border-color: transparent;
+    font-weight: 700;
+    font-size: var(--font-size-base);
+}
+
+.tree-children {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-6);
+    border-top: 2px dashed var(--color-gray-300);
+    position: relative;
+}
+
+.tree-children::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: var(--spacing-6);
+    background: var(--color-gray-300);
+    transform: translateX(-50%) translateY(-100%);
+}
+
+@media (max-width: 768px) {
+    .tree-children {
+        flex-direction: column;
+    }
+
+    .sitemap-link {
+        grid-template-columns: auto 1fr;
+    }
+
+    .link-desc {
+        grid-column: 2;
+    }
+}

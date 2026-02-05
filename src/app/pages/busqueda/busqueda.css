@@ -1,0 +1,193 @@
+/* ==========================================================================
+   PÁGINA DE BÚSQUEDA - Estilos Premium
+   ========================================================================== */
+
+/* Page Header */
+.page-header {
+  text-align: center;
+  margin-bottom: var(--spacing-8);
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-3);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin: 0 0 var(--spacing-2);
+}
+
+.page-title-icon {
+  font-size: 2rem;
+}
+
+.page-subtitle {
+  color: var(--color-gray-600);
+  font-size: var(--font-size-lg);
+  margin: 0;
+}
+
+/* Search Cards */
+.search-card {
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-6);
+  margin-bottom: var(--spacing-6);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.search-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.search-card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-dark);
+  margin: 0 0 var(--spacing-4);
+}
+
+.search-card-icon {
+  font-size: 1.25rem;
+}
+
+/* Input Group Premium */
+.input-group-premium {
+  display: flex;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+.input-group-premium .form-control {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Search Tips */
+.search-tip {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.05) 0%, rgba(78, 205, 196, 0.05) 100%);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+}
+
+.search-tip-icon {
+  font-size: 1rem;
+}
+
+/* Filter Grid */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-4);
+}
+
+/* Results Section */
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-4);
+}
+
+.results-count {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+}
+
+.result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-4) var(--spacing-5);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-2);
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--transition-base);
+  border: 1px solid var(--color-gray-200);
+}
+
+.result-item:hover {
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.03) 0%, rgba(78, 205, 196, 0.03) 100%);
+  border-color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.result-content {
+  flex: 1;
+}
+
+.result-title {
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-1);
+}
+
+.result-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+}
+
+.result-badge {
+  padding: var(--spacing-1) var(--spacing-3);
+  background: var(--gradient-primary);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-12) var(--spacing-6);
+}
+
+.empty-state-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-4);
+  opacity: 0.5;
+}
+
+.empty-state-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-2);
+}
+
+.empty-state-text {
+  color: var(--color-gray-600);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .input-group-premium {
+    flex-direction: column;
+  }
+
+  .input-group-premium .form-control {
+    width: 100%;
+  }
+
+  .result-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+  }
+}

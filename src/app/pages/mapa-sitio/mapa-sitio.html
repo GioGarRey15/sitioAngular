@@ -1,0 +1,104 @@
+<!-- ========================================
+   PÁGINA MAPA DEL SITIO
+   ======================================== -->
+
+<div class="page-container animate-fade-in">
+
+    <!-- Header -->
+    <header class="page-header">
+        <h1 class="page-title">
+            <span class="page-title-icon">🗺️</span>
+            Mapa del Sitio
+        </h1>
+        <p class="page-subtitle">Vista completa de la estructura y navegación del sitio web</p>
+    </header>
+
+    <!-- Site Map Tree -->
+    <div class="sitemap-container animate-fade-in-up">
+
+        <div class="sitemap-section">
+            <h3 class="sitemap-section-title">
+                <span class="sitemap-icon">🏠</span>
+                Páginas Principales
+            </h3>
+
+            <ul class="sitemap-list">
+                <li class="sitemap-item">
+                    <a routerLink="/" class="sitemap-link">
+                        <span class="link-icon">🏠</span>
+                        <span class="link-text">Inicio</span>
+                        <span class="link-desc">Página principal con información general</span>
+                    </a>
+                </li>
+
+                <li class="sitemap-item">
+                    <a routerLink="/elementos" class="sitemap-link">
+                        <span class="link-icon">📦</span>
+                        <span class="link-text">Elementos del Sitio</span>
+                        <span class="link-desc">Componentes que forman la estructura web</span>
+                    </a>
+                </li>
+
+                <li class="sitemap-item">
+                    <a routerLink="/menu" class="sitemap-link">
+                        <span class="link-icon">📋</span>
+                        <span class="link-text">Sistemas de Menú</span>
+                        <span class="link-desc">Tipos de navegación y menús</span>
+                    </a>
+                </li>
+
+                <li class="sitemap-item">
+                    <a routerLink="/breadcrumbs" class="sitemap-link">
+                        <span class="link-icon">🧭</span>
+                        <span class="link-text">Breadcrumbs</span>
+                        <span class="link-desc">Sistema de rastro de navegación</span>
+                    </a>
+                </li>
+
+                <li class="sitemap-item">
+                    <a routerLink="/busqueda" class="sitemap-link">
+                        <span class="link-icon">🔍</span>
+                        <span class="link-text">Búsqueda</span>
+                        <span class="link-desc">Buscador avanzado del sitio</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sitemap-section">
+            <h3 class="sitemap-section-title">
+                <span class="sitemap-icon">⚙️</span>
+                Utilidades
+            </h3>
+
+            <ul class="sitemap-list">
+                <li class="sitemap-item">
+                    <a routerLink="/mapa-sitio" class="sitemap-link active">
+                        <span class="link-icon">🗺️</span>
+                        <span class="link-text">Mapa del Sitio</span>
+                        <span class="link-desc">Esta página - Vista general</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Visual Sitemap -->
+    <div class="visual-sitemap animate-fade-in-up delay-200">
+        <h3 class="visual-title">Diagrama Visual</h3>
+        <div class="sitemap-tree">
+            <div class="tree-root">
+                <div class="tree-node root">🏠 Inicio</div>
+                <div class="tree-children">
+                    <div class="tree-node">📦 Elementos</div>
+                    <div class="tree-node">📋 Menú</div>
+                    <div class="tree-node">🧭 Breadcrumbs</div>
+                    <div class="tree-node">🔍 Búsqueda</div>
+                    <div class="tree-node">🗺️ Mapa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
